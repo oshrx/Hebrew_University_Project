@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.env
+venv/
+
+# generated data / private conversation content
+01_Data/raw/
+01_Data/processed/
+01_Data/prompt_assets/system_prompt.txt
+
+# model artifacts (large + derived from private data)
+brain/index/
+brain/lora/
+brain/merged/
+brain/*.gguf
+brain/Modelfile
+brain/convert_hf_to_gguf.py
+brain/processed_files.txt
+
+*.log

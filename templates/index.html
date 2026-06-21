@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>שיחה עם אורי</title>
+    <style>
+        body { font-family: sans-serif; background: #e5ddd5; display: flex; flex-direction: column; hheight: 100vh; margin: 0; }
+        #chat-container { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; }
+        .msg { max-width: 70%; padding: 10px; border-radius: 10px; margin-bottom: 10px; }
+        .user { align-self: flex-start; background: #fff; }
+        .ori { align-self: flex-end; background: #dcf8c6; }
+        #input-area { padding: 20px; background: #f0f0f0; display: flex; }
+        input { flex: 1; padding: 10px; border: none; border-radius: 5px; }
+        button { margin-right: 10px; padding: 10px 20px; background: #075e54; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="chat-container"></div>
+    <div id="input-area">
+        <input type="text" id="user-input" placeholder="כתוב הודעה לאורי...">
+        <button onclick="sendMessage()">שלח</button>
+    </div>
+
+    <script>
+        async function sendMessage() {
+            const input = document.getElementById('user-input');
+            const container = document.getElementById('chat-container');
+            if (!input.value) return;
+
+            container.innerHTML += `<div class="msg user"><b>אושר:</b> ${input.value}</div>`;
+            const msg = input.value;
+            input.value = '';
+
+            const res = await fetch('/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({message: msg})
+            });
+            const data = await res.json();
+            container.innerHTML += `<div class="msg ori"><b>אורי:</b> ${data.response}</div>`;
+            container.scrollTop = container.scrollHeight;
+        }
+    </script>
+</body>
+</html>
